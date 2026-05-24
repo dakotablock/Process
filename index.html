@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#F2EDE1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Pratique">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-apple.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <title>Pratique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F2EDE1;
+      --bg-alt: #EAE2D2;
+      --text: #2A2622;
+      --text-muted: #7A6F62;
+      --text-faint: #A89D8E;
+      --border: #D9D0BD;
+      --accent: #8B4A3B;
+      --accent-soft: #C68B6F;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      line-height: 1.5;
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+    .date {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+    .activation-btn {
+      display: block;
+      width: 100%;
+      padding: 24px;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      border-radius: 2px;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 8px;
+      font-family: inherit;
+    }
+    .activation-btn:active { opacity: 0.9; }
+    .activation-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 6px;
+    }
+    .activation-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 24px;
+    }
+    .activation-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-left: 4px;
+      margin-bottom: 8px;
+    }
+    .section {
+      margin-top: 56px;
+    }
+    .section-header {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .practice {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      padding: 18px 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+    }
+    .practice:last-child { border-bottom: 1px solid var(--border); }
+    .check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 3px;
+      transition: all 0.3s ease;
+    }
+    .check.done {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .practice-label {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 4px;
+      transition: all 0.3s ease;
+    }
+    .practice.done .practice-label {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--text-faint);
+    }
+    .practice-hint {
+      font-size: 12.5px;
+      color: var(--text-faint);
+      line-height: 1.55;
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    .field-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      font-size: 15px;
+      color: var(--text);
+      resize: none;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    textarea:focus { border-bottom-color: var(--text); }
+    .stats {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .stats-quote {
+      margin-top: 14px;
+      font-style: italic;
+      color: var(--text-faint);
+      font-size: 11.5px;
+    }
+    
+    /* Activation flow */
+    .flow {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 24px;
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 8px 12px;
+      font-family: inherit;
+    }
+    .step-tag {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .step-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .step-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .step-title-big {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 40px;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      color: var(--text);
+      text-align: center;
+    }
+    .step-explain {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+    .step-explain-center {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 36px;
+      text-align: center;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-primary {
+      padding: 16px;
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      border-radius: 2px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+    }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--text);
+      border-radius: 2px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .duration-option {
+      width: 100%;
+      padding: 18px 0;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      font-size: 16px;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .duration-option:last-of-type { border-bottom: 1px solid var(--border); }
+    .duration-option.selected { color: var(--text); }
+    .duration-option .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: transparent;
+    }
+    .duration-option.selected .dot { background: var(--accent); }
+    .duration-label {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 22px;
+    }
+    .acted-option {
+      width: 100%;
+      padding: 20px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--text);
+      border-radius: 2px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    .acted-option.selected {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .acted-option-label {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    .acted-option-detail {
+      font-size: 12.5px;
+      opacity: 0.75;
+      line-height: 1.55;
+    }
+    
+    /* Breathing */
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+    .breath-phase {
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 56px;
+      transition: opacity 0.3s;
+    }
+    .breath-circle {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft) 0%, var(--accent) 100%);
+      opacity: 0.85;
+      animation: breath 12s ease-in-out infinite;
+    }
+    @keyframes breath {
+      0%, 100% { transform: scale(0.4); }
+      33.33% { transform: scale(1); }
+    }
+    .breath-time {
+      margin-top: 56px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .fade-in-slow { animation: fadeIn 1.4s ease-out forwards; opacity: 0; animation-delay: 0.4s; }
+    .fade-in-button { animation: fadeIn 0.8s ease-out forwards; opacity: 0; animation-delay: 2.2s; }
+    
+    /* Small */
+    @media (max-width: 380px) {
+      .step-title { font-size: 28px; }
+      .step-title-big { font-size: 32px; }
+      .breath-circle { width: 240px; height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  
+  <script>
+    // ============ STATE ============
+    const STATE = {
+      view: 'home',
+      todayKey: '',
+      data: null,
+      stats: { daysWeek: 0, activationsWeek: 0 },
+      step: 0,
+      prevention: '',
+      duration: 120,
+      acted: null,
+      breathingInterval: null,
+      breathingElapsed: 0,
+    };
+    
+    const PRACTICES = [
+      { 
+        id: 'checkins', 
+        label: "Check-ins corporels",
+        hint: "3 à 5 fois dans la journée, 20 secondes. Tu observes ton corps (épaules, respiration, mâchoire) sans rien changer."
+      },
+      { 
+        id: 'naming', 
+        label: "Nommer l'angoisse",
+        hint: "Au moins une fois aujourd'hui : quand l'envie de corriger ou contrôler monte, dis-toi « voilà l'angoisse, pas l'évidence »."
+      },
+      { 
+        id: 'breathing', 
+        label: "Expirations longues",
+        hint: "1 à 2 minutes : inspire 4 secondes, expire 8 secondes. Stimulation vagale, fait baisser le rythme cardiaque."
+      },
+      { 
+        id: 'rest', 
+        label: "Fenêtre de non-productivité",
+        hint: "15 à 20 minutes sans optimiser, planifier, ou anticiper. Tu fais une chose simple (un thé, regarder par la fenêtre), c'est tout."
+      },
+      { 
+        id: 'selfcare', 
+        label: "Un acte de self-maternage",
+        hint: "Quelque chose pour toi, concrètement, que tu ferais pour Lou si elle était fatiguée."
+      },
+    ];
+    
+    function defaultDay() {
+      return {
+        practices: { checkins: false, naming: false, breathing: false, rest: false, selfcare: false },
+        journal: { interventions: '', letgo: '' },
+        activations: [],
+      };
+    }
+    
+    function todayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+    
+    function storageKey(date) {
+      return `pratique:day:${date}`;
+    }
+    
+    // ============ DATA ============
+    function load() {
+      STATE.todayKey = todayKey();
+      const stored = localStorage.getItem(storageKey(STATE.todayKey));
+      if (stored) {
+        try { 
+          const parsed = JSON.parse(stored);
+          STATE.data = { ...defaultDay(), ...parsed };
+        } catch (e) {
+          STATE.data = defaultDay();
+        }
+      } else {
+        STATE.data = defaultDay();
+      }
+      computeStats();
+    }
+    
+    function save() {
+      localStorage.setItem(storageKey(STATE.todayKey), JSON.stringify(STATE.data));
+      computeStats();
+    }
+    
+    function computeStats() {
+      let activationsWeek = 0;
+      let daysWeek = 0;
+      const now = Date.now();
+      const weekAgo = now - 7 * 86400000;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('pratique:day:')) {
+          const dateStr = k.replace('pratique:day:', '');
+          const d = new Date(dateStr + 'T12:00:00').getTime();
+          if (d >= weekAgo && d <= now) {
+            try {
+              const v = JSON.parse(localStorage.getItem(k));
+              if (v.activations) activationsWeek += v.activations.length;
+              if (v.practices && Object.values(v.practices).filter(Boolean).length >= 2) daysWeek++;
+            } catch (e) {}
+          }
+        }
+      }
+      STATE.stats = { activationsWeek, daysWeek };
+    }
+    
+    // ============ ACTIONS ============
+    function togglePractice(id) {
+      STATE.data.practices[id] = !STATE.data.practices[id];
+      save();
+      render();
+    }
+    
+    function updateJournalField(field, value) {
+      STATE.data.journal[field] = value;
+      save();
+    }
+    
+    function openActivation() {
+      STATE.view = 'activation';
+      STATE.step = 0;
+      STATE.prevention = '';
+      STATE.duration = 120;
+      STATE.acted = null;
+      stopBreathing();
+      render();
+    }
+    
+    function closeActivation() {
+      STATE.view = 'home';
+      stopBreathing();
+      render();
+    }
+    
+    function nextStep() {
+      STATE.step++;
+      if (STATE.step === 3) {
+        startBreathing();
+      }
+      render();
+    }
+    
+    function setDuration(d) {
+      STATE.duration = d;
+      render();
+    }
+    
+    function setActed(v) {
+      STATE.acted = v;
+      render();
+    }
+    
+    function finishActivation() {
+      STATE.data.activations.push({
+        time: new Date().toISOString(),
+        prevention: STATE.prevention,
+        duration: STATE.duration,
+        acted: STATE.acted,
+      });
+      STATE.data.practices.naming = true;
+      STATE.data.practices.breathing = true;
+      save();
+      closeActivation();
+    }
+    
+    function startBreathing() {
+      STATE.breathingElapsed = 0;
+      STATE.breathingInterval = setInterval(() => {
+        STATE.breathingElapsed++;
+        if (STATE.breathingElapsed >= STATE.duration) {
+          stopBreathing();
+          setTimeout(() => {
+            STATE.step = 4;
+            render();
+          }, 800);
+        } else {
+          updateBreathingDisplay();
+        }
+      }, 1000);
+    }
+    
+    function stopBreathing() {
+      if (STATE.breathingInterval) {
+        clearInterval(STATE.breathingInterval);
+        STATE.breathingInterval = null;
+      }
+      STATE.breathingElapsed = 0;
+    }
+    
+    function updateBreathingDisplay() {
+      const timeEl = document.getElementById('breath-time');
+      const phaseEl = document.getElementById('breath-phase');
+      if (!timeEl || !phaseEl) return;
+      const remaining = STATE.duration - STATE.breathingElapsed;
+      timeEl.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
+      const cyclePos = STATE.breathingElapsed % 12;
+      phaseEl.textContent = cyclePos < 4 ? 'Inspire · 4 secondes' : 'Expire · 8 secondes';
+    }
+    
+    // ============ ESCAPE HTML ============
+    function esc(s) {
+      if (s == null) return '';
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    
+    // ============ RENDER ============
+    function render() {
+      const app = document.getElementById('app');
+      if (STATE.view === 'home') {
+        app.innerHTML = renderHome();
+      } else if (STATE.view === 'activation') {
+        app.innerHTML = renderActivation();
+      }
+      attachListeners();
+    }
+    
+    function renderHome() {
+      const date = new Date().toLocaleDateString('fr-FR', { 
+        weekday: 'long', day: 'numeric', month: 'long' 
+      });
+      const done = Object.values(STATE.data.practices).filter(Boolean).length;
+      const todayActivations = STATE.data.activations.length;
+      
+      return `
+        <div class="container fade-in">
+          <div class="date">${esc(date)}</div>
+          <div class="subtitle">Pratique du jour.</div>
+          
+          <button class="activation-btn" data-action="open-activation">
+            <div class="activation-tag">Moment d'activation</div>
+            <div class="activation-title">Je sens que ça monte.</div>
+          </button>
+          ${todayActivations > 0 ? `
+            <div class="activation-count">
+              ${todayActivations} moment${todayActivations > 1 ? 's' : ''} d'activation traversé${todayActivations > 1 ? 's' : ''} aujourd'hui.
+            </div>
+          ` : ''}
+          
+          <div class="section">
+            <div class="section-header">Pratiques quotidiennes · ${done}/5</div>
+            <div class="section-sub">Coche au fur et à mesure. Pas besoin de tout faire chaque jour, juste de répéter dans le temps.</div>
+            <div>
+              ${PRACTICES.map(p => `
+                <button class="practice ${STATE.data.practices[p.id] ? 'done' : ''}" data-action="toggle-practice" data-id="${p.id}">
+                  <div class="check ${STATE.data.practices[p.id] ? 'done' : ''}"></div>
+                  <div style="flex: 1;">
+                    <div class="practice-label">${esc(p.label)}</div>
+                    <div class="practice-hint">${esc(p.hint)}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div class="section">
+            <div class="section-header">Journal du soir</div>
+            <div class="section-sub">Deux phrases, pas d'analyse. Juste constater.</div>
+            
+            <div class="field">
+              <div class="field-label">Où je suis intervenue aujourd'hui</div>
+              <textarea data-field="interventions" rows="2" placeholder="...">${esc(STATE.data.journal.interventions)}</textarea>
+            </div>
+            <div class="field">
+              <div class="field-label">Où je ne l'ai pas fait, et ce que ça a coûté ou pas</div>
+              <textarea data-field="letgo" rows="2" placeholder="...">${esc(STATE.data.journal.letgo)}</textarea>
+            </div>
+          </div>
+          
+          <div class="stats">
+            Cette semaine : ${STATE.stats.daysWeek} jour${STATE.stats.daysWeek !== 1 ? 's' : ''} de pratique, ${STATE.stats.activationsWeek} moment${STATE.stats.activationsWeek !== 1 ? 's' : ''} d'activation traversé${STATE.stats.activationsWeek !== 1 ? 's' : ''}.
+            <div class="stats-quote">Plus tu répètes, plus ton corps apprend qu'il peut se passer de toi.</div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderActivation() {
+      return `
+        <div class="flow">
+          <button class="close-btn" data-action="close-activation">fermer</button>
+          ${renderStep()}
+        </div>
+      `;
+    }
+    
+    function renderStep() {
+      if (STATE.step === 0) return renderStepName();
+      if (STATE.step === 1) return renderStepPrevention();
+      if (STATE.step === 2) return renderStepDuration();
+      if (STATE.step === 3) return renderStepBreathing();
+      if (STATE.step === 4) return renderStepActed();
+      return '';
+    }
+    
+    function renderStepName() {
+      return `
+        <div class="step-content">
+          <div class="fade-in-slow" style="text-align: center;">
+            <div class="step-tag" style="text-align: center;">Étape 1 sur 4 · Nommer</div>
+            <h2 class="step-title-big">C'est l'angoisse,<br><em>pas l'évidence.</em></h2>
+            <div class="step-explain-center">
+              Cette phrase crée un écart entre toi et le réflexe. Sans elle, l'angoisse se présente comme une vérité à laquelle il faut obéir tout de suite.
+            </div>
+          </div>
+          <div class="fade-in-button" style="text-align: center; margin-top: 32px;">
+            <button class="btn-secondary" data-action="next-step">Continuer</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderStepPrevention() {
+      return `
+        <div class="step-content fade-in">
+          <div class="step-tag">Étape 2 sur 4 · Identifier</div>
+          <h2 class="step-title">Qu'est-ce que tu essaies de prévenir là ?</h2>
+          <div class="step-explain">
+            Souvent la réponse est floue ou disproportionnée. Le simple fait de la nommer la dégonfle.
+          </div>
+          <textarea data-field="prevention" rows="3" placeholder="(optionnel)" autofocus>${esc(STATE.prevention)}</textarea>
+          <div style="margin-top: 40px;">
+            <button class="btn-primary" data-action="next-step">Continuer</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderStepDuration() {
+      const options = [
+        { value: 30, label: '30 secondes' },
+        { value: 60, label: '1 minute' },
+        { value: 120, label: '2 minutes' },
+        { value: 180, label: '3 minutes' },
+      ];
+      return `
+        <div class="step-content fade-in">
+          <div class="step-tag">Étape 3 sur 4 · Respirer</div>
+          <h2 class="step-title">Combien de temps ?</h2>
+          <div class="step-explain">
+            Inspire 4 secondes, expire 8 secondes. Stimulation vagale qui fait baisser le rythme cardiaque mécaniquement.
+          </div>
+          <div>
+            ${options.map(o => `
+              <button class="duration-option ${STATE.duration === o.value ? 'selected' : ''}" data-action="set-duration" data-value="${o.value}">
+                <span class="duration-label">${o.label}</span>
+                <span class="dot"></span>
+              </button>
+            `).join('')}
+          </div>
+          <div style="margin-top: 40px;">
+            <button class="btn-primary" data-action="next-step">Commencer</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderStepBreathing() {
+      const cyclePos = STATE.breathingElapsed % 12;
+      const phase = cyclePos < 4 ? 'Inspire · 4 secondes' : 'Expire · 8 secondes';
+      const remaining = STATE.duration - STATE.breathingElapsed;
+      const time = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
+      return `
+        <div class="breath-wrap fade-in">
+          <div class="breath-phase" id="breath-phase">${phase}</div>
+          <div class="breath-circle"></div>
+          <div class="breath-time" id="breath-time">${time}</div>
+        </div>
+      `;
+    }
+    
+    function renderStepActed() {
+      return `
+        <div class="step-content fade-in">
+          <div class="step-tag">Étape 4 sur 4 · Noter</div>
+          <h2 class="step-title">Tu as agi sur la pulsion ?</h2>
+          <div class="step-explain">
+            Sans jugement. C'est juste de la donnée pour ton corps. Plus tu enregistres ce qui s'est passé, plus le pattern devient lisible dans le temps.
+          </div>
+          <div>
+            <button class="acted-option ${STATE.acted === false ? 'selected' : ''}" data-action="set-acted" data-value="false">
+              <div class="acted-option-label">Non, j'ai laissé.</div>
+              <div class="acted-option-detail">Ton corps vient d'apprendre qu'il peut ne rien faire, et que rien n'explose. Plus tu répètes ça, plus il intègre.</div>
+            </button>
+            <button class="acted-option ${STATE.acted === true ? 'selected' : ''}" data-action="set-acted" data-value="true">
+              <div class="acted-option-label">Oui, j'ai agi.</div>
+              <div class="acted-option-detail">Pas de reproche. C'est juste noté pour comprendre tes patterns dans le temps.</div>
+            </button>
+          </div>
+          <div style="margin-top: 32px;">
+            <button class="btn-primary" data-action="finish-activation" ${STATE.acted === null ? 'disabled' : ''}>Terminer</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    // ============ EVENT HANDLING ============
+    function attachListeners() {
+      // Auto-focus textareas if newly rendered with autofocus attr
+      const focused = document.querySelector('textarea[autofocus]');
+      if (focused) focused.focus();
+    }
+    
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+      const id = target.dataset.id;
+      const value = target.dataset.value;
+      
+      if (action === 'open-activation') openActivation();
+      else if (action === 'close-activation') closeActivation();
+      else if (action === 'toggle-practice') togglePractice(id);
+      else if (action === 'next-step') nextStep();
+      else if (action === 'set-duration') setDuration(parseInt(value, 10));
+      else if (action === 'set-acted') setActed(value === 'true');
+      else if (action === 'finish-activation') finishActivation();
+    });
+    
+    document.addEventListener('input', (e) => {
+      const t = e.target;
+      const field = t.dataset.field;
+      if (!field) return;
+      if (field === 'prevention') {
+        STATE.prevention = t.value;
+      } else if (field === 'interventions' || field === 'letgo') {
+        updateJournalField(field, t.value);
+      }
+    });
+    
+    // ============ INIT ============
+    function init() {
+      load();
+      render();
+      
+      // Re-check date on visibility change (in case the day rolled over)
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          const newKey = todayKey();
+          if (newKey !== STATE.todayKey) {
+            STATE.todayKey = newKey;
+            load();
+            render();
+          }
+        }
+      });
+      
+      // Register service worker for offline support
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+    }
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
